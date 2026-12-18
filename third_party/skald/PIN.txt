@@ -1,0 +1,3 @@
+upstream=https://github.com/BuLEEto/Skald
+commit=d5f4ed843a5de5d8654c35f40f0b2588a35dfb9d
+license=zlib
