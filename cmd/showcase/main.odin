@@ -55,6 +55,8 @@ main :: proc() {
 	for i := 0; i < len(args); i += 1 {
 		a := args[i]
 		switch {
+		case a == "run":
+			continue
 		case a == "-h" || a == "--help":
 			print_usage()
 			return

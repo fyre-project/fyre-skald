@@ -4,6 +4,16 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+ACTION="run"
+if [[ $# -gt 0 ]]; then
+  case "$1" in
+    run|build|check|bench|test)
+      ACTION="$1"
+      shift
+      ;;
+  esac
+fi
+
 MODE="debug"
 ARGS=()
 while [[ $# -gt 0 ]]; do
@@ -18,6 +28,10 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+
+if [[ "$ACTION" == "test" ]]; then
+  exec "$ROOT/scripts/run-tck-adapter.sh"
+fi
 
 mkdir -p build
 
@@ -51,4 +65,17 @@ else
     -warnings-as-errors
 fi
 
-exec "$ROOT/$BIN" "${ARGS[@]}"
+case "$ACTION" in
+  build)
+    echo "[run-showcase] Built $ROOT/$BIN"
+    ;;
+  check)
+    exec "$ROOT/$BIN" --check "${ARGS[@]}"
+    ;;
+  bench)
+    exec "$ROOT/$BIN" --bench "${ARGS[@]}"
+    ;;
+  run)
+    exec "$ROOT/$BIN" "${ARGS[@]}"
+    ;;
+esac
